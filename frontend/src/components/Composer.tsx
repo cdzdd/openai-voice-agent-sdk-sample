@@ -46,7 +46,8 @@ export function Composer({
             if (
               e.key === "Enter" &&
               !e.shiftKey &&
-              !e.nativeEvent.isComposing
+              !e.nativeEvent.isComposing &&
+              e.nativeEvent.keyCode !== 229
             ) {
               e.preventDefault();
               if (canSend) onSubmit();

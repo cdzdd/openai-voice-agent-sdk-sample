@@ -38,6 +38,20 @@ test("long drafts keep the chat controls in view", async ({ page }) => {
   await expect(input).toHaveValue(draft);
 });
 
+test("IME confirmation keeps the draft until a separate Enter", async ({
+  page,
+}) => {
+  const { input } = await openChat(page);
+  await input.fill("nihao");
+  for (const details of [{ isComposing: true }, { keyCode: 229 }]) {
+    await input.dispatchEvent("keydown", { key: "Enter", ...details });
+    await expect(input).toHaveValue("nihao");
+  }
+  await input.fill("你好");
+  await input.press("Enter");
+  await expect(page.getByText("Reply 1: 你好")).toBeVisible();
+});
+
 test("streaming locks both send paths and preserves the next draft", async ({
   page,
   request,
