@@ -5,7 +5,20 @@ import { build } from "esbuild-wasm";
 import {
   arrayBufferToBase64,
   base64ToArrayBuffer,
+  normalizeArray,
 } from "../frontend/src/lib/utils.js";
+
+test("samples on exact boundaries start the next amplitude bar", () => {
+  const samples = new Float32Array(245);
+  samples[49] = 1;
+
+  expect(normalizeArray(samples, 5, true)).toEqual([0, 1, 0, 0, 0]);
+  expect(normalizeArray(samples, 5)).toEqual([0, 1 / 49, 0, 0, 0]);
+
+  const recording = new Float32Array(44);
+  recording[22] = 1;
+  expect(normalizeArray(recording, 30, true).indexOf(1)).toBe(15);
+});
 
 test("PCM16 encoding only includes the selected samples", () => {
   const samples = new Int16Array([111, -32768, 0, 32767, 222]);

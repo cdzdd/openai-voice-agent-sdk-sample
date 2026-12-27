@@ -92,7 +92,8 @@ function resample(data: Float32Array, m: number, downsamplePeaks: boolean) {
     result.fill(0);
     const count = new Array<number>(m).fill(0);
     for (let i = 0; i < n; i++) {
-      const index = Math.floor(i * (m / n));
+      // Keep exact bucket boundaries integral until the division.
+      const index = Math.floor((i * m) / n);
       if (downsamplePeaks) {
         // take highest result in the set
         result[index] = Math.max(result[index], Math.abs(data[i]));
